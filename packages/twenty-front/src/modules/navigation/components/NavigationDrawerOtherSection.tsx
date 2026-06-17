@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
-import { SettingsPath } from 'twenty-shared/types';
-import { IconHelpCircle, IconSettings } from 'twenty-ui-deprecated/display';
+import { AppPath, SettingsPath } from 'twenty-shared/types';
+import { IconHelpCircle, IconMap, IconSettings } from 'twenty-ui-deprecated/display';
 import { AnimatedExpandableContainer } from 'twenty-ui-deprecated/layout';
 
 import { currentWorkspaceMemberState } from '@/auth/states/currentWorkspaceMemberState';
@@ -47,6 +47,11 @@ export const NavigationDrawerOtherSection = () => {
         containAnimation
         initial={false}
       >
+        <NavigationDrawerItem
+          label={t`Quartier DIX30`}
+          Icon={IconMap}
+          to={AppPath.MapPage}
+        />
         <NavigationDrawerItem
           label={t`Settings`}
           Icon={IconSettings}

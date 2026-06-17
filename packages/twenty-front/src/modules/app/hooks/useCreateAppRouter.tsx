@@ -108,6 +108,12 @@ const NotFound = lazy(() =>
   })),
 );
 
+const Dix30MapPage = lazy(() =>
+  import('~/pages/map/Dix30MapPage').then((module) => ({
+    default: module.Dix30MapPage,
+  })),
+);
+
 export const useCreateAppRouter = (
   isFunctionSettingsEnabled?: boolean,
   isAdminPageEnabled?: boolean,
@@ -234,6 +240,14 @@ export const useCreateAppRouter = (
               element={
                 <LazyRoute>
                   <StandalonePageLayoutPage />
+                </LazyRoute>
+              }
+            />
+            <Route
+              path={AppPath.MapPage}
+              element={
+                <LazyRoute>
+                  <Dix30MapPage />
                 </LazyRoute>
               }
             />
